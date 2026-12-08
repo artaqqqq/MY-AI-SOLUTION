@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050a07" />
+  <meta name="description" content="GJ Developers creates intelligent AI solutions and business automation that help businesses work smarter and grow." />
+  <title>GJ Developers | AI Solutions & Business Automation</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --black: #050a07;
+      --black-soft: #09120d;
+      --panel: #0d1912;
+      --panel-light: #12231a;
+      --green: #087a4c;
+      --green-bright: #31c889;
+      --green-soft: #a4edc9;
+      --white: #f5f8f5;
+      --muted: #a2aea6;
+      --line: rgba(226, 255, 239, .10);
+      --content: 1120px;
+      --radius-xl: 28px;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .34);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: hidden;
+      color: var(--white);
+      background:
+        radial-gradient(ellipse at 50% -15%, rgba(15, 91, 57, .18), transparent 42%),
+        var(--black);
+      font-family: 'DM Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body, button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    button, a { touch-action: manipulation; }
+    img, svg { display: block; max-width: 100%; }
+    .site-shell { width: min(100% - 48px, var(--content)); margin-inline: auto; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(255,255,255,.055);
+      background: rgba(5, 10, 7, .84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .nav-inner {
+      width: min(100% - 48px, var(--content));
+      min-height: 76px;
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand-mark { display: inline-flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-symbol {
+      width: 42px; height: 42px; flex: 0 0 42px;
+      display: grid; place-items: center;
+      border: 1px solid rgba(112, 224, 167, .36);
+      border-radius: 14px;
+      color: #d7ffea;
+      background: linear-gradient(145deg, rgba(25, 145, 89, .3), rgba(7, 32, 20, .9));
+      font-family: Manrope, sans-serif;
+      font-size: 15px; font-weight: 800; letter-spacing: -1px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.09), 0 8px 24px rgba(0,0,0,.2);
+    }
+    .brand-copy { display: grid; gap: 3px; }
+    .brand-copy strong { font-size: 13px; letter-spacing: .13em; line-height: 1; }
+    .brand-copy small { color: #8fa197; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 34px); }
+    .nav-links a { color: #c1cbc4; font-size: 12px; font-weight: 600; transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--green-bright); }
+    .nav-cta {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 42px; padding: 0 17px; border: 1px solid rgba(90, 220, 151, .32);
+      border-radius: 999px; background: rgba(14, 105, 64, .2);
+      color: #dff8e9; font-size: 11px; font-weight: 700;
+      transition: transform .25s ease, background .25s ease, border-color .25s ease;
+    }
+    .nav-cta:hover { transform: translateY(-2px); background: rgba(18, 139, 83, .34); border-color: rgba(90, 220, 151, .65); }
+    .menu-toggle {
+      display: none; width: 44px; height: 44px; padding: 0;
+      place-items: center; border: 1px solid var(--line); border-radius: 13px;
+      color: white; background: #102017; cursor: pointer;
+    }
+    .menu-toggle svg { width: 20px; height: 20px; }
+
+    /* New hero */
+    .hero-wrap { padding-top: 28px; }
+    .hero {
+      isolation: isolate;
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(320px, .96fr);
+      align-items: center;
+      gap: clamp(22px, 4vw, 52px);
+      min-height: 510px;
+      overflow: hidden;
+      padding: clamp(34px, 5vw, 64px);
+      border: 1px solid rgba(142, 231, 181, .17);
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(circle at 88% 12%, rgba(64, 218, 139, .20), transparent 28%),
+        radial-gradient(ellipse at 28% 100%, rgba(9, 124, 73, .35), transparent 48%),
+        linear-gradient(125deg, #0c2a1b 0%, #0b4c31 47%, #073321 100%);
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.07);
+    }
+    .hero::before, .hero::after { content: ''; position: absolute; z-index: -1; pointer-events: none; }
+    .hero::before {
+      width: 420px; height: 420px; right: -170px; top: -190px;
+      border: 1px solid rgba(194,255,218,.10); border-radius: 50%;
+      box-shadow: 0 0 0 42px rgba(194,255,218,.025), 0 0 0 84px rgba(194,255,218,.018);
+    }
+    .hero::after {
+      width: 380px; height: 380px; left: -220px; bottom: -270px;
+      border-radius: 50%; background: rgba(43, 194, 119, .19); filter: blur(65px);
+    }
+    .hero-copy { position: relative; z-index: 2; max-width: 560px; animation: heroEnter .8s both ease-out; }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-bottom: 25px; color: #b6e8ca;
+      font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase;
+    }
+    .kicker-dot { width: 7px; height: 7px; border-radius: 50%; background: #57e49c; box-shadow: 0 0 14px rgba(87,228,156,.85); }
+    .hero h1 {
+      max-width: 620px; margin: 0;
+      color: #fbfffc; font-family: 'Playfair Display', serif;
+      font-size: clamp(44px, 6.2vw, 76px); font-weight: 500;
+      line-height: .99; letter-spacing: -.045em;
+      text-wrap: balance;
+    }
+    .hero h1 span { color: #9de8bc; }
+    .hero-lede {
+      max-width: 470px; margin: 24px 0 0;
+      color: rgba(238, 250, 242, .77); font-size: clamp(13px, 1.35vw, 15px);
+      line-height: 1.85;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 32px; }
+    .btn {
+      min-height: 51px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 0 21px; border-radius: 999px; border: 1px solid transparent;
+      font-size: 12px; font-weight: 800; letter-spacing: .01em;
+      transition: transform .25s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease;
+    }
+    .btn svg { width: 17px; height: 17px; }
+    .btn-primary { color: #052012; background: #a8f0c5; box-shadow: 0 10px 28px rgba(94, 225, 151, .17); }
+    .btn-primary:hover { transform: translateY(-3px); background: #c5f8d8; box-shadow: 0 15px 34px rgba(94,225,151,.27); }
+    .btn-secondary { color: #effbf3; border-color: rgba(231,255,239,.25); background: rgba(4, 22, 13, .25); }
+    .btn-secondary:hover { transform: translateY(-3px); border-color: rgba(231,255,239,.55); background: rgba(4,22,13,.45); }
+    .hero-footnote { margin-top: 23px; color: rgba(227,246,233,.58); font-size: 10px; letter-spacing: .04em; }
+    .hero-footnote span { color: #d0f6dd; }
+
+    /* CSS-only automation preview */
+    .hero-visual { position: relative; z-index: 1; min-width: 0; animation: visualEnter 1s .12s both ease-out; }
+    .visual-glow {
+      position: absolute; inset: 9% 2% 4%; z-index: -1;
+      border-radius: 45%; background: rgba(70, 226, 143, .22); filter: blur(60px);
+    }
+    .dashboard {
+      position: relative; padding: 20px;
+      border: 1px solid rgba(223,255,235,.18); border-radius: 20px;
+      background: linear-gradient(145deg, rgba(10,29,19,.92), rgba(5,19,12,.91));
+      box-shadow: 0 28px 60px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.07);
+      transform: perspective(1000px) rotateY(-5deg) rotateX(2deg);
+      transition: transform .45s ease, border-color .35s ease;
+    }
+    .dashboard:hover { transform: perspective(1000px) rotateY(0) rotateX(0) translateY(-5px); border-color: rgba(131,243,177,.42); }
+    .dash-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 17px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .dash-title { display: grid; gap: 5px; }
+    .dash-title strong { font-size: 12px; letter-spacing: .02em; }
+    .dash-title span { color: #8fa197; font-size: 9px; }
+    .live-pill { display: inline-flex; align-items: center; gap: 6px; padding: 7px 9px; border: 1px solid rgba(68,223,139,.2); border-radius: 999px; color: #a8f0c5; background: rgba(25,147,84,.12); font-size: 8px; font-weight: 800; letter-spacing: .12em; white-space: nowrap; }
+    .live-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #5ce49d; box-shadow: 0 0 10px #5ce49d; animation: pulse 1.8s infinite; }
+    .dash-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 16px 0; }
+    .stat { padding: 13px; border: 1px solid rgba(255,255,255,.07); border-radius: 12px; background: rgba(255,255,255,.025); }
+    .stat label { display: block; color: #8ea196; font-size: 9px; }
+    .stat strong { display: block; margin-top: 7px; color: #f0fff5; font-family: Manrope, sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -.04em; }
+    .stat em { color: #71dca2; font-size: 9px; font-style: normal; }
+    .workflow-heading { display: flex; align-items: center; justify-content: space-between; margin: 2px 0 12px; color: #a9b9ae; font-size: 9px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    .workflow { display: grid; grid-template-columns: 1fr 20px 1fr 20px 1fr; align-items: center; gap: 4px; }
+    .flow-node { min-width: 0; min-height: 78px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px 5px; border: 1px solid rgba(117,223,160,.18); border-radius: 12px; background: rgba(17,91,54,.15); text-align: center; }
+    .flow-node svg { width: 20px; height: 20px; color: #84e9ae; }
+    .flow-node span { color: #d5e8db; font-size: 8px; font-weight: 700; line-height: 1.3; }
+    .flow-arrow { color: #6bd99d; font-size: 17px; text-align: center; }
+    .dash-bottom { display: flex; align-items: center; gap: 9px; margin-top: 15px; padding: 11px 12px; border-radius: 10px; background: rgba(60,191,116,.09); color: #bce8cc; font-size: 9px; }
+    .dash-bottom svg { width: 15px; height: 15px; flex: 0 0 15px; color: #75e6a7; }
+    .orbit-tag { position: absolute; display: inline-flex; align-items: center; gap: 7px; padding: 9px 12px; border: 1px solid rgba(220,255,233,.17); border-radius: 999px; background: rgba(8,28,17,.92); color: #e6f9ed; box-shadow: 0 12px 30px rgba(0,0,0,.25); font-size: 9px; font-weight: 700; animation: float 4.5s ease-in-out infinite; }
+    .orbit-tag svg { width: 13px; height: 13px; color: #83e8ac; }
+    .orbit-one { top: -17px; right: 14px; }
+    .orbit-two { bottom: 34px; left: -20px; animation-delay: -2s; }
+
+    /* Brand intro and primary links */
+    .brand-section { padding: 38px 10px 26px; text-align: center; }
+    .brand-name { margin: 0 0 8px; font-family: Manrope, sans-serif; font-size: 18px; font-weight: 800; letter-spacing: .08em; }
+    .brand-tagline { margin: 0 0 12px; color: var(--muted); font-size: 11px; letter-spacing: .18em; }
+    .brand-description { margin: 0; color: #eef5f0; font-family: 'Playfair Display', serif; font-size: clamp(20px, 3vw, 25px); }
+    .action-section { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .action-button {
+      min-height: 76px; position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      padding: 16px 19px; border: 1px solid transparent; border-radius: 17px;
+      font-size: 13px; font-weight: 800; text-align: center;
+      transition: transform .3s ease, box-shadow .3s ease, background .3s ease;
+    }
+    .action-button::after { content: ''; position: absolute; top: -120%; left: -45%; width: 35%; height: 340%; transform: rotate(25deg); background: rgba(255,255,255,.14); transition: left .65s ease; }
+    .action-button:hover::after { left: 130%; }
+    .action-button:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(0,0,0,.25); }
+    .action-button svg { width: 21px; height: 21px; flex: 0 0 21px; }
+    .whatsapp-button { color: white; background: linear-gradient(110deg, #087d4e, #116b49); }
+    .whatsapp-button:hover { background: linear-gradient(110deg, #0b9560, #167d53); }
+    .website-button { color: white; border-color: rgba(255,255,255,.06); background: #202e27; }
+    .website-button:hover { background: #2c4135; }
+
+    /* Automation services */
+    .automation-section { padding: 100px 0 22px; }
+    .section-heading { max-width: 630px; margin: 0 auto 34px; text-align: center; }
+    .section-label { margin: 0 0 12px; color: #58d997; font-size: 9px; font-weight: 800; letter-spacing: .23em; text-transform: uppercase; }
+    .section-heading h2 { margin: 0; font-family: 'Playfair Display', serif; font-size: clamp(30px, 4vw, 43px); font-weight: 500; letter-spacing: -.025em; }
+    .section-heading > p:last-child { max-width: 520px; margin: 14px auto 0; color: var(--muted); font-size: 13px; line-height: 1.85; }
+    .automation-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+    .automation-card {
+      min-height: 190px; padding: 21px 17px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.075); border-radius: 16px;
+      background: linear-gradient(145deg, #101d15, #09110c);
+      transition: transform .3s ease, border-color .3s ease, background .3s ease, box-shadow .3s ease;
+    }
+    .automation-card:hover { transform: translateY(-7px); border-color: rgba(70,206,132,.42); background: linear-gradient(145deg, #142b1d, #0b170f); box-shadow: 0 18px 38px rgba(0,0,0,.22); }
+    .card-icon { width: 39px; height: 39px; display: grid; place-items: center; margin-bottom: 22px; border: 1px solid rgba(74,211,137,.18); border-radius: 12px; color: #83e7ad; background: rgba(35,154,88,.12); }
+    .card-icon svg { width: 19px; height: 19px; }
+    .automation-card h3 { margin: 0 0 9px; font-size: 13px; font-weight: 800; }
+    .automation-card p { margin: 0; color: #98a69d; font-size: 11px; line-height: 1.75; }
+
+    /* Contact banner and footer */
+    .final-cta {
+      position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      margin-top: 25px; padding: 30px 32px; overflow: hidden;
+      border: 1px solid rgba(141,230,178,.17); border-radius: 19px;
+      background: radial-gradient(circle at 100% 0, rgba(73,205,129,.2), transparent 42%), linear-gradient(110deg, #0b3925, #0a5b39);
+    }
+    .final-cta h2 { margin: 0 0 8px; font-family: 'Playfair Display', serif; font-size: clamp(22px, 3vw, 29px); font-weight: 500; }
+    .final-cta p { max-width: 490px; margin: 0; color: rgba(240,255,245,.72); font-size: 12px; line-height: 1.7; }
+    .final-cta .btn { flex: 0 0 auto; color: #072414; background: #b4f2ca; }
+    .final-cta .btn:hover { transform: translateY(-3px); background: #d0f9de; box-shadow: 0 12px 25px rgba(0,0,0,.18); }
+    .footer { padding: 42px 0 30px; text-align: center; }
+    .footer-brand { margin-bottom: 8px; font-family: Manrope, sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .2em; }
+    .footer p { margin: 5px 0; color: #87958c; font-size: 10px; line-height: 1.8; }
+    .footer a { color: #65d99a; transition: color .2s ease; }
+    .footer a:hover { color: #d8fce6; }
+    .footer-line { width: 34px; height: 2px; margin: 17px auto; border-radius: 5px; background: #24a96a; }
+
+    /* Scroll reveal: elements remain visible if JS is unavailable */
+    .js .reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: var(--reveal-delay, 0ms); }
+    .js .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .js .reveal.from-left { transform: translateX(-24px); }
+    .js .reveal.from-right { transform: translateX(24px); }
+    .js .reveal.from-left.is-visible, .js .reveal.from-right.is-visible { transform: translateX(0); }
+    @keyframes heroEnter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes visualEnter { from { opacity: 0; transform: translateY(22px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes pulse { 0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(92,228,157,.45); } 50% { opacity: .65; box-shadow: 0 0 0 5px rgba(92,228,157,0); } }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+    /* Tablet */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: minmax(0, 1fr) minmax(280px, .9fr); gap: 24px; min-height: 470px; padding: 38px; }
+      .hero h1 { font-size: clamp(42px, 6.5vw, 61px); }
+      .dashboard { padding: 16px; }
+      .orbit-two { left: -10px; }
+      .automation-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .automation-card { min-height: 165px; }
+    }
+
+    /* Mobile navigation and stacked hero */
+    @media (max-width: 680px) {
+      .site-shell, .nav-inner { width: min(100% - 32px, var(--content)); }
+      .nav-inner { min-height: 68px; }
+      .nav-cta { display: none; }
+      .menu-toggle { display: grid; }
+      .nav-links {
+        position: absolute; top: calc(100% + 8px); left: 16px; right: 16px;
+        display: flex; flex-direction: column; align-items: stretch; gap: 3px;
+        padding: 10px; border: 1px solid var(--line); border-radius: 15px;
+        background: rgba(10, 24, 16, .98); box-shadow: 0 18px 40px rgba(0,0,0,.4);
+        opacity: 0; visibility: hidden; transform: translateY(-8px);
+        transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+      }
+      .nav-links.open { opacity: 1; visibility: visible; transform: translateY(0); }
+      .nav-links a { padding: 13px 12px; border-radius: 9px; }
+      .nav-links a:hover { background: rgba(49,200,137,.09); }
+      .hero-wrap { padding-top: 16px; }
+      .hero { grid-template-columns: 1fr; gap: 36px; min-height: auto; padding: 38px 25px 31px; border-radius: 23px; }
+      .hero-copy { max-width: 620px; }
+      .hero-kicker { margin-bottom: 19px; font-size: 9px; letter-spacing: .16em; }
+      .hero h1 { max-width: 540px; font-size: clamp(43px, 10vw, 62px); }
+      .hero-lede { margin-top: 17px; font-size: 13px; }
+      .hero-actions { margin-top: 24px; }
+      .hero-visual { width: min(100%, 440px); margin: 0 auto; }
+      .dashboard { transform: none; }
+      .dashboard:hover { transform: translateY(-3px); }
+      .orbit-one { right: 7px; }
+      .orbit-two { left: -7px; }
+      .brand-section { padding-top: 31px; }
+      .action-section { grid-template-columns: 1fr; gap: 11px; }
+      .action-button { min-height: 66px; }
+      .automation-section { padding-top: 76px; }
+      .final-cta { align-items: flex-start; flex-direction: column; padding: 25px 22px; }
+    }
+
+    @media (max-width: 420px) {
+      .site-shell, .nav-inner { width: min(100% - 28px, var(--content)); }
+      .brand-copy strong { font-size: 12px; }
+      .hero { padding: 33px 19px 25px; }
+      .hero h1 { font-size: clamp(39px, 11vw, 48px); }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+      .hero-footnote { font-size: 9px; line-height: 1.6; }
+      .dashboard { padding: 13px; border-radius: 16px; }
+      .dash-stats { gap: 7px; }
+      .stat { padding: 10px; }
+      .stat strong { font-size: 18px; }
+      .workflow { grid-template-columns: 1fr 14px 1fr 14px 1fr; gap: 2px; }
+      .flow-node { min-height: 70px; padding-inline: 3px; }
+      .flow-node span { font-size: 7px; }
+      .orbit-tag { font-size: 8px; padding: 7px 9px; }
+      .orbit-two { bottom: 25px; }
+      .automation-grid { grid-template-columns: 1fr; gap: 10px; }
+      .automation-card { min-height: auto; padding: 19px; }
+      .card-icon { margin-bottom: 15px; }
+      .section-heading { margin-bottom: 25px; }
+      .section-heading > p:last-child { font-size: 12px; }
+      .final-cta .btn { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Main navigation">
+      <a class="brand-mark" href="#home" aria-label="GJ Developers home">
+        <span class="brand-symbol">GJ</span>
+        <span class="brand-copy"><strong>GJ DEVELOPERS</strong><small>AI · Automation · Growth</small></span>
+      </a>
+
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#automation">Solutions</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <a class="nav-cta" href="https://wa.me/254746417553?text=Hello%20GJ%20Developers%2C%20I%20would%20like%20to%20discuss%20AI%20and%20business%20automation." target="_blank" rel="noopener noreferrer">
+        Let's talk <span aria-hidden="true">↗</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main class="site-shell">
+    <div class="hero-wrap" id="home">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="hero-kicker"><span class="kicker-dot"></span> AI solutions · Business automation</p>
+          <h1 id="heroTitle">Make your business <span>work smarter.</span></h1>
+          <p class="hero-lede">Turn repetitive work into intelligent workflows. AI-powered tools to connected business systems. Save time, serve customers better and build for growth.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://wa.me/254746417553?text=Hello%20GJ%20Developers%2C%20I%20would%20like%20a%20free%20consultation%20about%20AI%20solutions%20and%20business%20automation." target="_blank" rel="noopener noreferrer">
+              Discuss your project
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+            <a class="btn btn-secondary" href="#automation">Explore solutions <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="hero-footnote"><span>BUILD.</span> <span>AUTOMATE.</span> <span>GROW.</span> &nbsp; Technology with a purpose.</p>
+        </div>
+
+        <div class="hero-visual" aria-label="Illustration of an automated business workflow">
+          <div class="visual-glow"></div>
+          <div class="orbit-tag orbit-one">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1m-8.6 8.6-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg>
+            Intelligent systems
+          </div>
+          <div class="dashboard">
+            <div class="dash-top">
+              <div class="dash-title"><strong>Business automation</strong><span>Your workflow at a glance</span></div>
+              <span class="live-pill">SYSTEM ACTIVE</span>
+            </div>
+            <div class="dash-stats">
+              <div class="stat"><label>Manual tasks</label><strong>↓ Less</strong><em>More time for growth</em></div>
+              <div class="stat"><label>Workflow status</label><strong>Connected</strong><em>Processes in sync</em></div>
+            </div>
+            <div class="workflow-heading"><span>One connected workflow</span><span>01 / 03</span></div>
+            <div class="workflow">
+              <div class="flow-node">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9h10M7 13h6"/></svg>
+                <span>Customer<br>request</span>
+              </div>
+              <span class="flow-arrow" aria-hidden="true">›</span>
+              <div class="flow-node">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 14 9l6 3-6 2-2 7-2-7-6-2 6-3 2-6Z"/></svg>
+                <span>AI<br>processing</span>
+              </div>
+              <span class="flow-arrow" aria-hidden="true">›</span>
+              <div class="flow-node">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/><circle cx="12" cy="12" r="9"/></svg>
+                <span>Action<br>completed</span>
+              </div>
+            </div>
+            <div class="dash-bottom">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>
+              <span>Less repetitive work. More room to grow.</span>
+            </div>
+          </div>
+          <div class="orbit-tag orbit-two">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 17 10 11l4 4 6-8"/><path d="M14 7h6v6"/></svg>
+            Built around your business
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="brand-section reveal" aria-label="GJ Developers introduction">
+      <h2 class="brand-name">GJ DEVELOPERS</h2>
+      <p class="brand-tagline">BUILD. AUTOMATE. GROW.</p>
+      <p class="brand-description">Your AI Solutions Company</p>
+    </section>
+
+    <section class="action-section reveal" aria-label="Contact and website links">
+      <a class="action-button whatsapp-button" href="https://wa.me/254746417553?text=Hello%20GJ%20Developers%2C%20I%20am%20interested%20in%20your%20AI%20solutions%20and%20business%20automation%20services." target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>
+        CHAT WITH US ON WHATSAPP
+      </a>
+      <a class="action-button website-button" href="https://gj-dev.vercel.app/" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg>
+        VISIT OUR WEBSITE
+      </a>
+    </section>
+
+    <section class="automation-section" id="automation" aria-labelledby="automationTitle">
+      <div class="section-heading reveal">
+        <p class="section-label">Intelligence meets innovation</p>
+        <h2 id="automationTitle">Technology that moves business forward.</h2>
+        <p>Practical digital tools and intelligent systems designed to reduce friction, improve customer experiences and help your business operate more efficiently.</p>
+      </div>
+
+      <div class="automation-grid">
+        <article class="automation-card reveal" style="--reveal-delay: 0ms">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 14 9l6 3-6 2-2 7-2-7-6-2 6-3 2-6Z"/></svg></span>
+          <h3>AI Solutions</h3>
+          <p>AI-powered tools that support everyday work and help you make better use of information.</p>
+        </article>
+        <article class="automation-card reveal" style="--reveal-delay: 90ms">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.7 1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.7-1l-1.7.6-1.4-2.4 1.4-1.1A8 8 0 0 1 7 13l-1.8-.3V9.9L7 9.6a8 8 0 0 1 1-1.7l-.6-1.7 2.4-1.4 1.1 1.4a8 8 0 0 1 2-.1l.3-1.8H16l.3 1.8a8 8 0 0 1 1.7 1l1.7-.6 1.4 2.4-1.4 1.1a8 8 0 0 1 .1 2Z"/></svg></span>
+          <h3>Business Automation</h3>
+          <p>Connect repetitive tasks and workflows so your team can focus on higher-value work.</p>
+        </article>
+        <article class="automation-card reveal" style="--reveal-delay: 180ms">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 6.5h.01M11 6.5h.01"/></svg></span>
+          <h3>Smart Websites</h3>
+          <p>Modern, responsive websites that present your business clearly and make it easier to connect.</p>
+        </article>
+        <article class="automation-card reveal" style="--reveal-delay: 270ms">
+          <span class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17 10 11l4 4 6-8"/><path d="M14 7h6v6"/></svg></span>
+          <h3>Digital Growth</h3>
+          <p>Use connected digital experiences to reach customers, improve operations and grow with purpose.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="final-cta reveal" id="contact">
+      <div>
+        <h2>Ready to work smarter?</h2>
+        <p>Tell us what you want to improve. Let's explore how AI and automation can support your next step.</p>
+      </div>
+      <a class="btn" href="https://wa.me/254746417553?text=Hello%20GJ%20Developers%2C%20I%20would%20like%20to%20discuss%20how%20AI%20and%20automation%20can%20help%20my%20business." target="_blank" rel="noopener noreferrer">
+        Start a conversation <span aria-hidden="true">↗</span>
+      </a>
+    </section>
+
+    <footer class="footer reveal">
+      <div class="footer-brand">GJ DEVELOPERS</div>
+      <p>BUILD. AUTOMATE. GROW.</p>
+      <div class="footer-line"></div>
+      <p>AI Solutions &amp; Business Automation</p>
+      <p>WhatsApp: <a href="https://wa.me/254746417553" target="_blank" rel="noopener noreferrer">0746417553</a></p>
+      <p style="margin-top: 12px;">© <span id="year"></span> GJ Developers. All rights reserved.</p>
+    </footer>
+  </main>
+
+  <script>
+    // Mobile navigation: accessible toggle, outside-click and Escape support.
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    function closeMenu() {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Open navigation');
+    }
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
+
+    document.addEventListener('click', (event) => {
+      if (!navLinks.contains(event.target) && !menuToggle.contains(event.target)) closeMenu();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        closeMenu();
+        menuToggle.focus();
+      }
+    });
+
+    // Keep the footer year current.
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Reveal sections as they enter the viewport. Content remains visible if unsupported.
+    const revealItems = document.querySelectorAll('.reveal');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!reduceMotion && 'IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -45px 0px'
+      });
+
+      revealItems.forEach((item) => revealObserver.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add('is-visible'));
+    }
+  </script>
+</body>
+</html>
